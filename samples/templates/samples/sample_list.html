@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample Tracker</title>
+</head>
+<body>
+  <h1>Samples</h1>
+  <table>
+    <thead><tr><th>Code</th><th>Project</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for sample in samples %}
+      <tr><td>{{ sample.code }}</td><td>{{ sample.project }}</td><td>{{ sample.get_status_display }}</td></tr>
+    {% empty %}
+      <tr><td colspan="3">No samples yet. Add one in the admin.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
